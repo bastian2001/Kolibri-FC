@@ -6,7 +6,7 @@ I feel like many projects have a decent onboarding written in their AGENTS.md, w
 
 Refer to [Onboarding - Firmware](./ONBOARDING%20-%20Firmware.md) and [Onboarding - Configurator](./ONBOARDING%20-%20Configurator.md) for the two parts of the repo.
 
-- Do not refactor code for the sake of refactoring
-- Do not create PRs just to "fix" code where these rules were not applied.
+- Do not refactor code for the sake of refactoring. That includes code that was taken over from other projects. Leave that code largely untouched unless it has to be interacted with frequently or because of compiler warnings etc.
+- Do not create PRs just to "fix" code where these rules were not applied. That includes code that was taken over from other projects. Leave that code largely untouched unless it has to be interacted with frequently.
 - Do not change unrelated code in PRs and commits.
 - Do not create PRs that do multiple things. One fix or one refactor or one feature, etc.
