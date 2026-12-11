@@ -27,7 +27,8 @@
 // a total of 2000 good samples are required, the first 1000 are ignored
 #define CALIBRATION_SAMPLES 1000
 #define QUIET_SAMPLES 1000
-#define GYRO_CALIBRATION_TOLERANCE 128 // (4deg/s)
+#define GYRO_CALIBRATION_STILL_TOLERANCE 640 // (20deg/s)
+#define GYRO_CALIBRATION_VERYSTILL_TOLERANCE 6.5 // (basically no movement (but filtered so -ish))
 #define IMU_ALIGNMENT_TOLERANCE 600 // does not need to be exact, therefore rather big at 3m/s²
 #define ACCEL_CALIBRATION_TOLERANCE 200 // 1m/s²
 

@@ -40,6 +40,8 @@ static volatile bool alignImu = false;
 volatile u8 imuAlignmentStep = 0;
 volatile bool imuAlignmentDone = false;
 volatile i16 imuAlignmentCounter = 0;
+static DualPT1 gyroCalibrationLpf[3] = {DualPT1(10, PID_FREQ), DualPT1(10, PID_FREQ), DualPT1(10, PID_FREQ)}; // only used to detect whether the gyro is very still. Works in conjunction with gyroCaliationHpf. Actual data output unused (only thresholded)
+static DualPT1 gyroCalibrationHpf[3] = {DualPT1(1, PID_FREQ), DualPT1(1, PID_FREQ), DualPT1(1, PID_FREQ)}; // only used to detect whether the gyro is very still. Works in conjunction with gyroCaliationLpf. Actual data output unused (only thresholded). Works inverted (actually a LPF, but 1-LPF = HPF)
 
 static u8 imuAlignment[3] = {0, 2, 4}; // +-X, +-Y, +-Z
 
@@ -141,8 +143,21 @@ void gyroLoop() {
 			bool isStill = true;
 			bool isVeryStill = true;
 			for (int ax = 0; ax < 3; ax++) {
-				if (abs(gyroDataRaw[ax]) >= GYRO_CALIBRATION_TOLERANCE) isVeryStill = false;
-				if (abs(gyroDataRaw[ax]) >= 5 * GYRO_CALIBRATION_TOLERANCE) isStill = false;
+				// still detection is easy
+				if (abs(gyroDataRaw[ax]) >= GYRO_CALIBRATION_STILL_TOLERANCE) isStill = false;
+
+				// very still detection:
+				// 1. filter gyro data with LPF @10Hz
+				fix32 lpf1 = gyroCalibrationLpf[ax].update(gyroDataRaw[ax]);
+				// 2. filter that output with another LPF @1Hz
+				fix32 lpf2 = gyroCalibrationHpf[ax].update(lpf1);
+				// 3. 10Hz-output - 1Hz-output = 1-10Hz bandpass filtered signal
+				fix32 bpf = lpf1 - lpf2;
+				// 4. use that bandpass filtered signal for thresholding on isVeryStill.
+				// Advantages:
+				// - noise gets rejected (LPF) => we can use a lower threshold than before
+				// - static offset (miscalibration) gets rejected (HPF), regardless of its magnitude => we can use a very very low threshold.
+				if (bpf.abs().getf32() >= GYRO_CALIBRATION_VERYSTILL_TOLERANCE) isVeryStill = false;
 			}
 
 			if (calibrateGyro) {
@@ -654,13 +669,13 @@ int gyroInit() {
 }
 
 void startGyroCalibration() {
-	gyroCalibrationOffsetTemp[0] = 0;
-	gyroCalibrationOffsetTemp[1] = 0;
-	gyroCalibrationOffsetTemp[2] = 0;
+	for (int i = 0; i < 3; i++) {
+		gyroCalibrationOffsetTemp[i] = 0;
+		gyroCalibrationOffset[i] = 0;
+		gyroCalibrationLpf[i].set(0);
+		gyroCalibrationHpf[i].set(0);
+	}
 	gyroCalibratedCycles = 0;
-	gyroCalibrationOffset[0] = 0;
-	gyroCalibrationOffset[1] = 0;
-	gyroCalibrationOffset[2] = 0;
 	armingDisableFlags |= 0x40;
 	calibrateGyro = true;
 	gyroReadyFlags |= 1 << 1;
