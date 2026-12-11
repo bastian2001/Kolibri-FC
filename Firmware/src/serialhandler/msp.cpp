@@ -302,7 +302,7 @@ void processMspCmd(KoliSerial &serial, MspMsgType type, MspFn fn, MspVersion ver
 			buf[len++] = 0; // motorPwmInversion
 			buf[len++] = 0; // gyro_to_use
 			buf[len++] = 0; // gyro_high_fsr (true if > 2000dps)
-			buf[len++] = GYRO_CALIBRATION_TOLERANCE;
+			buf[len++] = GYRO_CALIBRATION_VERYSTILL_TOLERANCE;
 			buf[len++] = (CALIBRATION_SAMPLES * 100 / PID_FREQ) & 0xFF; // calibration duration in centiseconds
 			buf[len++] = (CALIBRATION_SAMPLES * 100 / PID_FREQ) >> 8;
 			buf[len++] = 0; // gyro_offset_yaw
