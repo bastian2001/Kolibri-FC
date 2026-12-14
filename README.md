@@ -40,6 +40,9 @@ Blackbox viewer integrated into the configurator. You can record ELRS data, gyro
 Tasks viewer shows the execution duration and frequency of all the tasks to check they're running fast enough and to aid optimization of code. Some functions are not always running, hence the NaN and 0Hz.
 <img alt="Task Viewer" src="./other/Screenshots/tasks.png" />
 
+OSD page allows drag and drop of OSD elements for adding and removal. Live preview of the actual quad's OSD on the right, with the configurator acting as an MSP Displayport client. Drag and drop, as well as the cursor, are shown on the FC side as well to allow adjustments while wearing goggles.
+<img alt="OSD Tab" src="./other/Screenshots/osd.png" />
+
 Receiver Page shows status of the RX and each channel. It also allows you to set which switch is used for arming etc., and you can set things up on the receiver, transmitter and other devices (ELRS 4.0+ required (maybe Crossfire also works)).
 <img alt="Receiver Page" src="./other/Screenshots/rx.png" />
 
@@ -49,7 +52,7 @@ Tuning of PIDs and filters, as well as rates, with live preview of rates and Ble
 GPS + Mag page shows X/Y Y/Z and Z/X graphs of the magnetometer to check calibration and skew. Lower side shows data obtained by the GPS (no GPS fix right now, so time is off)
 <img alt="GPS and Magnetometer" src="./other/Screenshots/gpsmag.png" />
 
-CLI for some additional settings and easier development and testing of new ones
+CLI for some additional settings and easier development and testing of new ones, now with color support and stream control characters (e.g., VSync).
 <img alt="CLI" src="./other/Screenshots/cli.png" />
 
 More features: Motor remapping and Analog VTX channel adjustment (IRC Tramp)
