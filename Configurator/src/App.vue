@@ -177,8 +177,7 @@ export default defineComponent({
 <template>
 	<div class="main">
 		<div class="header">
-			<img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Vue.js_Logo_2.svg" alt="Vue logo"
-				class="kolibriLogo" />
+			<img src="@assets/logo.svg" alt="Vue logo" class="kolibriLogo" />
 			<div class="space"></div>
 			<div class="connector">
 				<input type="checkbox" id="manualDeviceEnabled" v-model="manualDevice" />
@@ -279,7 +278,7 @@ export default defineComponent({
 }
 
 .log {
-	flex-grow: 1;
+	flex-grow: 2;
 	min-width: 250px;
 	margin-left: 1rem;
 	background-color: var(--background-blue);
